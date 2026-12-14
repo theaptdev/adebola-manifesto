@@ -183,14 +183,14 @@ body {
   flex: none;
   padding-bottom: 2px;
 }
+/* on touch screens the four tabs wrap, so a sideways swipe on them
+   is never needed and can never fight the page scroll */
 @media (max-width: 1023px) {
   .tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 7px;
   }
-  .tabs::-webkit-scrollbar { display: none; }
 }
 
 .tab {
@@ -677,7 +677,8 @@ body {
 }
 
 @media (max-width: 1023px) {
-  body { overflow-y: auto; }
+  /* one plain scroller: the page itself */
+  body { overflow: visible; }
 
   .page {
     min-height: 100dvh;
@@ -717,19 +718,24 @@ body {
     grid-column: 1 / -1;
   }
 
-  .tabs {
-    margin: 14px 0 10px;
-    padding-bottom: 4px;
-    margin-left: -16px;
-    margin-right: -16px;
-    padding-left: 16px;
-    padding-right: 16px;
-    scroll-padding-left: 16px;
-  }
+  .tabs { margin: 14px 0 10px; }
 
   .tab {
-    padding: 10px 13px;
+    padding: 10px 12px;
     font-size: 10.5px;
+    justify-content: flex-start;
+    align-items: flex-start;
+    min-width: 0;
+    white-space: normal;
+    text-align: left;
+    line-height: 1.25;
+  }
+
+  .tab__no { padding-top: 1px; }
+
+  .tab__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .panel-shell { border-radius: 20px; }
@@ -741,7 +747,12 @@ body {
   }
 
   .panel__title { max-width: none; }
-  .panel__body { max-width: none; padding: 14px 0 18px; }
+  .panel__body {
+    max-width: none;
+    padding: 14px 0 18px;
+    overflow: visible;
+    overscroll-behavior: auto;
+  }
 
   .controls {
     padding: 10px 16px;
@@ -776,7 +787,7 @@ body {
 
   .portrait {
     width: 100%;
-    height: 46vh;
+    height: 40vh;
     object-fit: cover;
     object-position: 50% 2%;
     filter: none;
@@ -798,7 +809,7 @@ body {
   }
   .brand__text .brand__line:last-child { display: block; }
   .wordmark { font-size: 40px; }
-  .portrait { height: 38vh; }
+  .portrait { height: 36vh; }
 }
 
 /* narrow desktop: four tabs in a balanced 2 x 2 block */
@@ -834,18 +845,6 @@ body {
     object-fit: contain;
     object-position: bottom center;
   }
-
-  .tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    overflow: visible;
-    margin-left: 0;
-    margin-right: 0;
-    padding-left: 0;
-    padding-right: 0;
-  }
-
-  .tab { justify-content: flex-start; }
 
   .portrait-col__card {
     position: static;
